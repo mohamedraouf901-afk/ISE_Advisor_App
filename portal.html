@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ISE · Student portal</title>
+<style>
+body{margin:0;color:#182f47;background:#f4f7fa;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}h1,h2,h3,p{margin:0}header{background:#fff;border-bottom:1px solid #dae3eb}
+.shell,main{width:min(1180px,92%);margin:auto}
+.shell,.brand,nav,.line,.row,.bar,.course,.entry,.section-title,.credit,.stat{display:flex;align-items:center;gap:12px}
+.shell,.bar,.line{justify-content:space-between}.brand{font-weight:650;font-size:16px;white-space:nowrap}
+.brand b{letter-spacing:1px;background:#163d62;color:#fff;padding:7px 10px;border-radius:9px}
+nav{gap:25px}a{color:#586d83;text-decoration:none}
+nav a{padding:22px 0 20px;font-weight:600;border-bottom:3px solid transparent}
+nav a.active,nav a:hover{color:#105a9f;border-color:#246dc3}
+main{margin:30px auto}h1{font-size:27px;line-height:1.3;letter-spacing:-.6px;margin-bottom:4px}h2{font-size:18px;letter-spacing:-.23px}
+.sub,small,footer{color:#5c7288;font-size:13px}small{display:block}
+em{background:#e5f6ef;color:#12634b;padding:5px 11px;border-radius:30px;font:600 13px "Segoe UI",Arial,sans-serif;display:inline-block;white-space:nowrap}
+.gold{background:#fff4df;color:#89580c}.red{background:#faebeb;color:#9f3538}.neutral{color:#496781;background:#edf2f8}
+input,button,select{min-width:0;font:inherit;border:1px solid #ccd9e6;padding:10px 12px;border-radius:9px;background:#fff;color:inherit}
+button{background:#183f67;color:#fff;border-color:#183f67;cursor:pointer;font-weight:600;padding-inline:20px}button:hover{background:#235688}
+button:disabled{opacity:.45;cursor:default}select{width:260px}input{width:205px}
+:focus-visible{outline:3px solid #67a7e6;outline-offset:2px}
+#view{margin-top:24px}section,.stat,.lookup .line{background:white;border:1px solid #dfe7ef;border-radius:15px;box-shadow:0 3px 7px #142e4905;overflow:hidden}
+section{margin-bottom:20px}.bar,.pad{padding:20px 24px}.bar{border-bottom:1px solid #e8edf3;flex-wrap:wrap}
+.bar .sub{margin-top:2px}.glyph{display:inline-grid;place-items:center;flex-shrink:0;width:39px;height:39px;background:#e5f6ef;color:#19775e;border-radius:11px}
+#blocked .glyph{background:#fff2e5;color:#955612}.glyph svg{width:21px;height:21px}
+.entry{padding:14px 24px;border-bottom:1px solid #e9eef3;justify-content:space-between}.entry:last-child{border:0}
+.course{gap:16px}.course strong,td strong{font-weight:600}.course small,td small{font-size:12px;letter-spacing:.45px;margin-top:2px}
+.index{font-weight:600;font-size:13px;color:#577087;background:#f2f6fa;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+.credit{gap:4px;color:#556d81;font-size:14px;white-space:nowrap}.credit b{font-size:15px;color:#193957}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.wide{grid-template-columns:repeat(2,1fr)}
+.stat{padding:20px;display:block}.stat b{display:block;font-size:23px;line-height:1.3;margin-top:6px}
+.stat:first-child{border-left:4px solid #19466e}.stat:first-child b{color:#1a5b9b}
+label,th,.stat span{font-weight:600;color:#596f85;letter-spacing:.6px;font-size:12px;text-transform:uppercase}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:14px 22px;white-space:nowrap;border-bottom:1px solid #e9eef3}th{background:#f7f9fc}
+td:first-child{min-width:218px;white-space:normal}tr:last-child td{border:0}
+#blocked td{white-space:normal;width:48%;min-width:0}#blocked th{white-space:normal}
+#blocked td:first-child{width:43%}#blocked tr td:last-child{width:136px}
+input[type=range]{width:100%;padding:0;accent-color:#1f68a9;margin:12px 0}
+summary{cursor:pointer;font-weight:600}details{padding:16px 20px;border:1px solid #dfe7ef;border-radius:12px;background:#fff}
+details[open]{grid-column:1/-1}details[open] summary{margin-bottom:16px}
+footer{margin:25px 0 34px}#view p+p{margin-top:12px}
+.lookup nav a:not(:first-child){display:none}.lookup main{max-width:675px;margin:clamp(34px,11vh,128px) auto 0}
+.lookup .line{padding:clamp(20px,5vw,44px);display:block;border-radius:20px;box-shadow:0 12px 40px #122c480a}
+.lookup #meta{font-size:15px;display:block;margin:7px 0 22px}.lookup .row{display:grid;grid-template-columns:1fr auto}.lookup #q{grid-column:1/-1;width:100%;padding:14px}.lookup #pick{width:100%}
+.lookup #view{margin:0}.lookup footer{text-align:center}.lookup h1{font-size:30px}
+@media(max-width:1060px){.line{flex-wrap:wrap}.row{width:100%;display:grid;grid-template-columns:1fr 1fr auto}.row input,.row select{width:100%}.shell{flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%}nav a{padding:6px 0 12px}}
+@media(max-width:750px){body{font-size:14px}main{margin:20px auto}h1{font-size:23px}h2{font-size:16px}.row{grid-template-columns:1fr auto;gap:8px}#q{grid-column:1/-1}.grid{grid-template-columns:1fr 1fr;gap:10px}.wide{grid-template-columns:1fr}.stat,.entry,.pad,.bar{padding:15px}.stat b{font-size:20px}.course{gap:10px}.index{width:25px;height:25px}nav{gap:17px;overflow:auto}nav a{white-space:nowrap;font-size:13px}th,td{padding:12px}em{font-size:12px}.section-title{gap:9px}.glyph{width:34px;height:34px}.bar{gap:8px}.brand{font-size:14px}
+#blocked thead{display:none}#blocked tr{display:grid;grid-template-columns:1fr auto;padding:15px;align-items:start;border-bottom:1px solid #dae3eb;gap:9px}#blocked tr:last-child{border:none}
+#blocked tr td,#blocked tr td:first-child,#blocked tr td:last-child{width:auto;border:0;padding:0}#blocked td:last-child{grid-area:1/2}
+#blocked td:nth-child(2){grid-column:1/-1;border-left:2px solid #e9c389;padding-left:12px}
+#blocked td:nth-child(2):before{content:'Pass first';color:#855213;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px}
+}
+@media(max-width:500px){.shell{gap:6px}nav{gap:13px}nav a{font-size:12px}.credit{font-size:12px}.lookup h1{font-size:25px}.index{display:none}.bar h2{font-size:15px}.glyph{width:29px;height:29px}.stat{padding:12px}.stat span{font-size:11px}}
+
+#outlook .pad{padding:15px 23px 19px}
+#outlook .pad p+p{margin-top:6px}
+#truth{border:0;border-radius:9px;background:#f3f7fc;padding:12px 16px;margin-top:14px}
+#truth summary{color:#1b5286;font-size:14px}
+#truth table{background:#fff}
+#truth td:first-child{min-width:0}
+#truth p{margin-top:12px}
+.risk-note{font-size:14px;color:#50677d;padding:14px 22px}
+#registration th,#registration td{padding:15px 17px;white-space:normal;min-width:0}
+#registration th:nth-child(3),#registration th:nth-child(4),
+#registration td:nth-child(3),#registration td:nth-child(4){text-align:center;white-space:nowrap}
+#registration td:nth-child(1){width:23%}
+#registration td:nth-child(2){width:20%}
+#registration td:nth-child(5){font-size:14px;color:#435d75}
+@media(max-width:990px){
+#registration thead{display:none}
+#registration tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-bottom:1px solid #e2e9ef;padding:18px}
+#registration tr:last-child{border:0}
+#registration tr td:nth-child(n){border:0;padding:0;width:auto;text-align:left}
+#registration tr td:nth-child(1){grid-area:1 / 1;font-size:16px}
+#registration tr td:nth-child(2){grid-area:2 / 1}
+#registration tr td:nth-child(3){grid-area:2 / 2}
+#registration tr td:nth-child(4){grid-area:1 / 2}
+#registration tr td:nth-child(5){grid-column:1/-1;background:#f4f8fc;border-radius:8px;padding:10px 12px}
+#registration tr td:nth-child(2):before{content:"Prerequisite"}
+#registration tr td:nth-child(3):before{content:"Prior mark"}
+#registration tr td:nth-child(4):before{content:"Registration risk"}
+#registration tr td:nth-child(5):before{content:"What to do"}
+#registration tr td:before{font-size:11px;font-weight:600;color:#586f85;display:block;margin-bottom:4px}
+#registration tr td:nth-child(3),#registration tr td:nth-child(4){text-align:right}
+#truth th,#truth td{white-space:normal;padding:10px 7px;font-size:13px}
+#truth th{font-size:11px;letter-spacing:.2px}
+#truth{padding:11px}
+#outlook .pad,.risk-note{padding:14px}
+}
+
+</style>
+</head>
+<body class="lookup">
+<header><div class="shell">
+<div class="brand"><b>ISE</b>Student portal</div>
+<nav aria-label="Student portal">
+<a id="search" href="#search">Search</a>
+<a id="transcript">Transcript</a>
+<a id="guidance">Academic guidance</a>
+
+</nav>
+<em class="gold">Simulated records</em>
+</div></header>
+<main>
+<div class="line"><div><h1 id="title">Find a student</h1><span class="sub" id="meta" role="status">Opening local student records…</span></div>
+<div class="row">
+<input id="q" type="search" autocomplete="off" placeholder="Search by name or ID" aria-label="Search by name or ID" disabled>
+<select id="pick" aria-label="Matching students" disabled></select>
+<button id="go" disabled>Open</button>
+</div></div>
+<div id="view"></div>
+<footer>HNU · Intelligent Systems Engineering &nbsp; / &nbsp; Simulated records for academic advising. Confirm registration with your advisor.</footer>
+</main>
+<script type="application/octet-stream" id="records">__ISE_DATA__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const fmt = x => x == null ? '—' : x.toFixed(2);
+const pct = x => (x*100).toFixed(1)+'%';
+const badge = (value,style='') => `<em class="${style}">${value}</em>`;
+const table = (cols,rows) => `<div class="scroll"><table><thead><tr>${cols.split('|').map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const cards = items => `<div class="grid">${items.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+const courseName = c => `<strong>${c.name}</strong><small>${c.code}</small>`;
+const icon = blocked => `<span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${blocked?'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'}</svg></span>`;
+const routes=['search','transcript','guidance'];
+let db, roster, catalog;
+function lookup(selected) {
+  const q=el('q').value.trim().toLowerCase();
+  const matches = [];
+  if(q) {
+    for(const student of roster){
+      if((student.name+' '+student.id).toLowerCase().includes(q)) matches.push(student);
+      if(matches.length===40)break;
+    }
+  }else{
+    const ids = selected ? new Set([selected.id,...db.demo]) : new Set(db.demo);
+    for(const id of ids) if(db.students[id])matches.push(db.students[id]);
+  }
+  el('pick').replaceChildren(...matches.map(s=>new Option(s.id+' · '+s.name,s.id)));
+  if(!matches.length) el('pick').add(new Option('No matching students',''));
+  el('go').disabled=el('pick').disabled=!matches.length;
+}
+function markGrade(m){
+  if(m<0)return [0,'W',0];
+  return db.scale.filter(([min])=>m>=min).at(-1);
+}
+function semester(s,t){
+  const y=2026-Math.floor(s.term/2)+Math.floor((t-1)/2);
+  return `Semester ${t} · ${t%2?'Fall':'Spring'} ${y} / ${y+1}`;
+}
+function transcript(s){
+  const level=[0,32,64,99,130].filter(x=>x<=s.earned).length-1;
+  const grade=db.scale.filter(([min,l,p])=>p<=s.cgpa && l!=='A+').at(-1)[1];
+  let html=cards([['Cumulative GPA',fmt(s.cgpa)+' / 4.00'],['Grade estimate',grade],['Earned hours',s.earned+' / 148'],['Level',level]]);
+  html+=`<div class="grid wide"><details><summary>GPA scale</summary>${table('Grade|Points|Minimum mark',[...db.scale].reverse().map(([m,l,p])=>[l,fmt(p),m+'%']))}<p class="sub">W means withdrawn. These credits are excluded from GPA.</p></details>
+  <details><summary>Academic levels</summary>${table('Level|Earned credits',['0 – 31','32 – 63','64 – 98','99 – 129','130 – 148'].map((v,i)=>[i,v]))}</details></div>
+  <section class="bar"><h2>${semester(s,s.term+1)}</h2>${badge('Grades not posted','gold')}</section>`;
+  for(let t=s.term;t>=1;t--){
+    let quality=0,credits=0;
+    const rows=s.history.filter(row=>row[0]===t).map(([,code,m,q,h,b,e])=>{
+      const c=catalog[code], [,l,p]=markGrade(m);
+      if(m>=0){quality+=c.credits*p;credits+=c.credits}
+      return [courseName(c),c.credits,q,h,b,e??'—',m<0?'—':m,l,m<0?'—':fmt(p),m<0?badge('Withdrawn','gold'):m<60?badge('Fail','red'):badge('Pass')];
+    });
+    html+=`<section><div class="bar"><h2>${semester(s,t)}</h2><b>GPA &nbsp; ${fmt(credits?quality/credits:null)}</b></div>${table('Course|Credits|Quiz /10|HW /10|Mid /30|Final /50|Mark|Grade|Points|Status',rows)}</section>`;
+  }
+  return html;
+}
+// An earlier pass remains valid. Taking a prerequisite next term cannot unlock its dependent course in the same term.
+function registration(s){
+  const cap=s.cgpa<2?14:s.cgpa<3?16:19;
+  const passed=new Set(), latest=new Map();
+  for(const [term,code,mark] of s.history){
+    if(mark>=60)passed.add(code);
+    if(!latest.has(code)||term>latest.get(code).term)latest.set(code,{term,mark});
+  }
+  const selected=[],blocked=[];
+  let credits=0;
+  for(const c of db.plan){
+    if(c.term>s.term+1||passed.has(c.code))continue;
+    if(c.requires&&!passed.has(c.requires)){
+      const prior=latest.get(c.requires);
+      const reason=!prior?'Not taken':prior.mark<0?'Withdrawn':'Failed';
+      blocked.push({course:c,prior:catalog[c.requires],reason});
+    }else if(credits+c.credits<=cap){
+      selected.push(c);
+      credits+=c.credits;
+    }
+  }
+  return {selected,blocked,credits,cap};
+}
+const practice = {
+  GEN0007:'Practise differentiation and integration.',
+  GEN0008:'Solve two problems on electric fields.',
+  GEN0009:'Review reaction rates and balance three equations.',
+  MEC0010:'Sketch three views of a simple mechanical part.',
+  GEN0011:'Write a short technical summary and check its citations.',
+  GEN0012:'Identify the assumptions behind a sample argument.',
+  GEN1601:'Work through a differential equation step by step.',
+  POW1602:'Solve a circuit using Kirchhoff’s laws.',
+  ECE1603:'Sketch a diode circuit and calculate its output.',
+  CSE1604:'Write a short program that filters a list of values.',
+  GEN1006:'Practise binary arithmetic and logic gates.',
+  GEN1007:'Discuss an engineering ethics case with a classmate.',
+  ECE1605:'Build a truth table and simplify its Boolean expression.',
+  ECE1606:'Sketch an AM signal and calculate its bandwidth.',
+  ECE1607:'Plot a sensor calibration curve.',
+  ECE1608:'Practise electric field calculations.',
+  GEN1008:'Draft a lab report and check the figures and units.',
+  ECE1609:'Work through a rectifier circuit example.',
+  ECE2601:'Practise sampling and sketch a signal spectrum.',
+  ECE2602:'Solve three conditional probability problems.',
+  POW2603:'Review a transformer equivalent circuit.',
+  CSE2604:'Trace a sorting algorithm and calculate its runtime.',
+  CSE2605:'Compare two CPU scheduling methods on the same tasks.',
+  GEN1012:'Test a project idea against a specific user need.',
+  CSE1612:'Trace one instruction through the CPU.',
+  ECE2606:'Review modulation and solve two bandwidth problems.',
+  ECE2607:'Practise reading a sensor with a timer.',
+  CSE2608:'Find a transfer function from a differential equation.',
+  CSE2609:'Draw a database schema and practise SQL joins.',
+  CSE2610:'Trace a search algorithm on a small graph.',
+  CSE2619:'Write acceptance tests for one user story.',
+  ECE3601:'Practise subnetting and trace a packet between hosts.',
+  CSE3602:'Practise sampling and discrete transfer functions.',
+  CSE3603:'Build a task schedule and check its deadlines.',
+  POW3604:'Review three-phase power calculations.',
+  CSE2620:'Build a responsive form and test it on mobile.',
+  ECE3605:'Agree on project milestones with your supervisor.',
+  POW3606:'Sketch a ladder logic sequence and test each step.',
+  ECE3607:'Send a sensor reading to a local MQTT broker.',
+  MEC3608:'Practise forward kinematics for a two-link arm.',
+  ECE3609:'Compare UART, SPI and I²C timing diagrams.',
+  ECE3610:'Calculate a link budget for a wireless connection.',
+  ECE3611:'Review your first project report and list open tests.',
+  ECE4601:'Draw a network diagram and identify trust boundaries.',
+  ECE4602:'Compare two classifiers on a small validation set.',
+  POW4603:'Trace power flow through a simple distribution network.',
+  ECE4604:'Review handover and solve a link budget example.',
+  CSE4605:'Sketch the control loop for a robotic arm.',
+  CSE2623:'Clean a small dataset and compare two clusters.',
+  CSE2624:'Fit a simple classifier and check its validation error.'
+};
+function recommendation(course, prior, risk, repeat) {
+  const task = practice[course.code] || 'Complete a practice exercise before the first class.';
+  if (repeat) return 'Review your last attempt with a tutor. ' + task;
+  if (prior !== null && prior < 70) {
+    return (risk >= db.cuts.Course ? 'Ask a tutor to review ' : 'Revisit ') +
+      catalog[course.requires].name + (risk >= db.cuts.Course ? ' with you. ' : '. ') + task;
+  }
+  return (risk >= db.cuts.Course ? 'Book a practice session this week. ' : '') + task;
+}
+function courseRows(s, selected){
+  const rows = [...selected].sort((a,b) => s.scores[b.code]-s.scores[a.code]);
+  return rows.map(c=>{
+    const prior = c.requires ? catalog[c.requires] : null;
+    const pass = prior && s.history.find(row=>row[1]===c.requires && row[2]>=60);
+    const mark = pass ? pass[2] : null;
+    const risk = s.scores[c.code];
+    const repeat = s.history.some(row=>row[1]===c.code);
+    return [
+      `<strong>${c.name}</strong><small>${c.code} · ${c.credits} credits</small>`,
+      prior ? courseName(prior) : '<span class="sub">No prerequisite</span>',
+      mark===null ? '—' : mark+' / 100',
+      badge(pct(risk),risk>=db.cuts.Course?'red':''),
+      recommendation(c,mark,risk,repeat)
+    ];
+  });
+}
+function guidance(s){
+  const {selected,blocked,credits,cap}=registration(s);
+  const rows = courseRows(s, selected);
+  const unavailable=blocked.map(({course,prior,reason})=>[courseName(course),courseName(prior),badge(reason,reason==='Failed'?'red':reason==='Withdrawn'?'gold':'neutral')]);
+  const [gpa,risk]=s.forecast[0];
+  const alert=risk>=db.cuts.Failure;
+  const comparison=[
+    ['Next semester GPA',fmt(gpa),fmt(s.truth.gpa)],
+    ['At least one failed course',alert?'Yes':'No',s.truth.failure?'Yes':'No'],
+    ['Semester 9 outcome',s.outlook,s.truth.outcome]
+  ];
+  return cards([['Next GPA',fmt(gpa)],['Any failure risk',pct(risk)],['Term 9 forecast',s.outlook],['Credits remaining',148-s.earned]])+
+  `<section id="outlook"><div class="bar"><h2>Academic Outlook · Semester ${s.term+1}</h2>${badge(alert?'Support recommended':'Monitor progress',alert?'gold':'')}</div>
+  <div class="pad"><p>Current GPA ${fmt(s.gpa)} → forecast ${fmt(gpa)}. ${alert?'Discuss your workload with your advisor before registration.':'Set aside time each week to review the courses below.'}</p>
+  <p class="sub">The estimated chance of failing at least one course is ${pct(risk)}. The alert threshold is ${pct(db.cuts.Failure)}. ${s.term===8?'The seven final-semester courses have no historical grades.':''}</p>
+  <details id="truth"><summary>Ground Truth · Simulated results</summary>
+  ${table('Outcome|Prediction|Ground truth',comparison)}
+  <p class="sub">These simulated outcomes are shown for comparison. All students are currently enrolled. “On track” means completing 148 credits by the end of semester 9.</p>
+  </details></div></section>
+  <section id="registration">
+  <div class="bar"><div class="section-title">${icon(false)}<div><h2>Course Predictions</h2><div class="sub">Suggested registration · ${semester(s,s.term+1)}</div></div></div>${badge(credits+' / '+cap+' credits')}</div>
+  <p class="risk-note">Registration risk is the estimated chance of scoring below 70. Red alerts start at ${pct(db.cuts.Course)}. A passing mark starts at 60.</p>
+  ${rows.length?table('Suggested course|Prerequisite|Prior mark|Registration risk|What to do',rows):'<p class="pad">No courses available this semester.</p>'}</section>
+  <section id="blocked"><div class="bar"><div class="section-title">${icon(true)}<h2>Blocked by prerequisites</h2></div>${badge(blocked.length+(blocked.length===1?' course':' courses'),blocked.length?'gold':'neutral')}</div>
+  ${blocked.length?table('Unavailable course|Pass this course first|Prerequisite status',unavailable):'<p class="pad sub">No courses are blocked by prerequisites this semester.</p>'}</section>
+  <section class="pad"><div class="line"><h2>What if you change your routine?</h2><button id="reset">Reset</button></div><div class="grid wide">
+  ${['Weekly hours per course','Attendance %','Assignment completion %'].map((v,i)=>`<label>${v} · <span id="v${i}"></span><input type="range" min="0" max="2" step="1" value="0" id="r${i}"></label>`).join('')}
+  <div id="result" aria-live="polite"></div></div><small>These scenarios use saved model predictions. Changing a habit cannot guarantee a grade.</small></section>`;
+}
+function sliders(s){
+  const controls=[0,1,2].map(i=>el('r'+i));
+  function update(){
+    const a=controls.map(x=>Number(x.value));
+    a.forEach((v,i)=>el('v'+i).textContent=Math.min([12,100,100][i],s.habits[i]+v*[1,5,10][i]).toFixed(1));
+    const [g,r]=s.forecast[9*a[0]+3*a[1]+a[2]];
+    el('result').innerHTML='<b>Adjusted GPA '+fmt(g)+'</b><br>Failure risk '+pct(r);
+  }
+  controls.forEach(x=>x.oninput=update);
+  el('reset').onclick=()=>{controls.forEach(x=>x.value=0);update()};
+  update();
+}
+function render(){
+  const [route,id]=location.hash.slice(1).split('/');
+  const page=route==='predictions'?'guidance':route;
+  const s=routes.slice(1).includes(page)&&/^\d+$/.test(id)?db.students[id]:null;
+  document.body.classList.toggle('lookup',!s);
+  routes.forEach(route=>{
+    const item=el(route);
+    item.classList.toggle('active',route===(s?page:'search'));
+    if(route!=='search')item.href=s?'#'+route+'/'+s.id:'#search';
+  });
+  el('q').value='';lookup(s);
+  el('title').textContent=s?s.name:'Find a student';
+  el('meta').textContent=s?s.id+'  ·  Enrolled  ·  '+s.term+' completed semester'+(s.term===1?'':'s'):'Search '+roster.length.toLocaleString('en-US')+' students or choose one of the six examples.';
+  el('view').innerHTML=!s?'':page==='guidance'?guidance(s):transcript(s);
+  if(s&&page==='guidance')sliders(s);
+  if(!s)el('q').focus();
+  window.scrollTo(0,0);
+}
+async function start(){
+  const encoded=el('records').textContent.trim();
+  if(encoded==='__'+'ISE_DATA__')throw new Error('template');
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  db=await new Response(stream).json();
+  el('records').remove();
+  catalog=Object.fromEntries(db.plan.map(c=>[c.code,c]));
+  roster=Object.values(db.students);
+  el('q').disabled=false;
+  el('q').oninput=()=>lookup(null);
+  el('go').onclick=()=>{if(el('pick').value)location.hash='transcript/'+el('pick').value};
+  for(const control of [el('q'),el('pick')])control.onkeydown=e=>{if(e.key==='Enter')el('go').click()};
+  window.addEventListener('hashchange',render);
+  render();
+}
+start().catch(err=>{
+  el('meta').textContent=err.message==='template'?'Open ISE_App.html. This file is the build template.':'Open the downloaded ISE_App.html in a recent version of Edge or Chrome.';
+  console.error(err);
+});
+</script>
+</body>
+</html>
